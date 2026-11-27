@@ -5,31 +5,53 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="20dp"
+    android:padding="16dp"
     tools:context=".MainActivity">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="90dp"
-        android:gravity="center"
-        android:text="Event Registration Screen"
-        android:textSize="24sp" />
+        android:layout_marginTop="100dp"
+        android:gravity="left"
+        android:text="Tech Week 2026 \nRegistration"
+        android:textSize="24sp"
+        android:paddingLeft="21dp"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="100dp"
+        android:gravity="left"
+        android:text="Email address"
+        android:textSize="15sp"
+        android:paddingLeft="21dp"/>
 
     <EditText
         android:id="@+id/emailInput"
-        android:layout_width="300dp"
+        android:layout_width="375dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginTop="300dp"
-        android:hint="Email"
+        android:layout_marginTop="5dp"
+        android:hint="name@example.com"
         android:inputType="textEmailAddress"
         android:paddingRight="200dp"
-        android:textSize="18sp"
+        android:paddingBottom="15dp"
+        android:textSize="15sp"
         android:focusable="true"
         android:focusableInTouchMode="true"
         android:enabled="true"
-        android:clickable="true"/>
+        android:clickable="true"
+        android:paddingLeft="15sp"/>
+
+    <Button
+        android:id="@+id/button"
+        android:layout_width="375dp"
+        android:layout_height="wrap_content"
+        android:text="Register"
+        android:layout_marginTop="12dp"
+        android:layout_gravity="center"
+        android:backgroundTint="#00b300"/>
 
     <TextView
         android:id="@+id/statusLabel"
@@ -39,17 +61,6 @@
         android:textSize="15dp"
         android:layout_marginTop="18sp"
         android:gravity="center"
-
         />
-
-    <Button
-        android:id="@+id/button"
-        android:layout_width="160dp"
-        android:layout_height="wrap_content"
-        android:text="Register"
-        android:layout_marginTop="60dp"
-        android:layout_gravity="center"
-        />
-
 
 </LinearLayout>

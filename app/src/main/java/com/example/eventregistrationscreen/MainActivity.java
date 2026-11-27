@@ -40,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
             String email = emailInput.getText().toString(). trim();
             if (email.isEmpty()) {
                 statusLabel.setVisibility(TextView.VISIBLE);
-                statusLabel.setText("Enter your email first");
+                statusLabel.setText("Enter your student email first");
             } else {
                 statusLabel.setVisibility(TextView.VISIBLE);
                 statusLabel.setText("Registered: " + email);
