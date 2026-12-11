@@ -18,31 +18,18 @@
         android:paddingLeft="21dp"
         android:textStyle="bold"/>
 
-    <TextView
+    <EditText
+        android:id="@+id/nameInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="100dp"
-        android:gravity="left"
-        android:text="Email address"
-        android:textSize="15sp"
-        android:paddingLeft="21dp"/>
-
+        android:hint="Full name"
+        android:inputType="textPersonName" />
     <EditText
         android:id="@+id/emailInput"
-        android:layout_width="375dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="5dp"
-        android:hint="name@example.com"
-        android:inputType="textEmailAddress"
-        android:paddingRight="200dp"
-        android:paddingBottom="15dp"
-        android:textSize="15sp"
-        android:focusable="true"
-        android:focusableInTouchMode="true"
-        android:enabled="true"
-        android:clickable="true"
-        android:paddingLeft="15sp"/>
+        android:hint="Student email"
+        android:inputType="textEmailAddress" />
 
     <Button
         android:id="@+id/button"

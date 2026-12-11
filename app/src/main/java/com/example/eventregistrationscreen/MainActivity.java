@@ -1,50 +1,44 @@
 package com.example.eventregistrationscreen;
-
 import android.os.Bundle;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Button;
-
+import android.content.Intent;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
-
-
-
 public class MainActivity extends AppCompatActivity {
-
+    public static final String EXTRA_NAME =
+            "com.example.eventregistrationscreen.EXTRA_NAME";
+    public static final String EXTRA_EMAIL =
+            "com.example.eventregistrationscreen.EXTRA_EMAIL";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
+        EditText nameInput = findViewById(R.id.nameInput);
         EditText emailInput = findViewById(R.id.emailInput);
-        emailInput.setFocusable(true);
-        emailInput.setFocusableInTouchMode(true);
-        emailInput.setEnabled(true);
-
         TextView statusLabel = findViewById(R.id.statusLabel);
-        statusLabel.setVisibility(TextView.INVISIBLE);
-
         Button button = findViewById(R.id.button);
-
+        statusLabel.setVisibility(TextView.INVISIBLE);
         button.setOnClickListener(view -> {
-            String email = emailInput.getText().toString(). trim();
-            if (email.isEmpty()) {
+            String name = nameInput.getText().toString().trim();
+            String email = emailInput.getText().toString().trim();
+            if (name.isEmpty()) {
+                statusLabel.setText("Enter your full name first.");
                 statusLabel.setVisibility(TextView.VISIBLE);
-                statusLabel.setText("Enter your student email first");
-            } else {
-                statusLabel.setVisibility(TextView.VISIBLE);
-                statusLabel.setText("Registered: " + email);
+                return;
             }
+            if (email.isEmpty()) {
+                statusLabel.setText("Enter your student email first.");
+                statusLabel.setVisibility(TextView.VISIBLE);
+                return;
+            }
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    RegistrationDetailsActivity.class
+            );
+            intent.putExtra(EXTRA_NAME, name);
+            intent.putExtra(EXTRA_EMAIL, email);
+            startActivity(intent);
         });
     }
 }
